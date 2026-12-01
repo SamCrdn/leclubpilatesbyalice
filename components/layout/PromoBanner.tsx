@@ -5,22 +5,15 @@ import { X } from 'lucide-react'
 import { LIENS_PAIEMENT } from '@/lib/offres'
 import { trackBanniere } from '@/lib/analytics'
 
-// Black Friday 2026 : l'annuel à −30 % la 1re année avec le code, du dimanche 22 novembre
-// (avancé le 22, prévu le 24) au lundi 30 novembre 23 h 59 (heure de Paris).
-// Le bandeau s'affiche et disparaît tout seul. Aperçu avant le début : ajouter ?apercu-bf à l'URL.
-const DEBUT = Date.parse('2026-11-22T00:00:00+01:00')
-const FIN = Date.parse('2026-12-01T00:00:00+01:00')
-const CODE = 'BLACKFRIDAY26'
-const STORAGE_KEY = 'promo-black-friday-2026'
+// Depuis le 1er décembre 2026 : coaching privé de 30 min offert avec l'abonnement annuel
+// (après les 7 jours d'essai, conditions dans les CGV). Pas de date de fin.
+const STORAGE_KEY = 'promo-coaching-prive'
 
 export default function PromoBanner() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const maintenant = Date.now()
-    const apercu = new URLSearchParams(window.location.search).has('apercu-bf')
-    const pendantOffre = maintenant >= DEBUT && maintenant < FIN
-    if ((pendantOffre || apercu) && !sessionStorage.getItem(STORAGE_KEY)) setVisible(true)
+    if (!sessionStorage.getItem(STORAGE_KEY)) setVisible(true)
   }, [])
 
   function dismiss() {
@@ -35,7 +28,7 @@ export default function PromoBanner() {
       href={LIENS_PAIEMENT.annuel}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackBanniere('black-friday-2026', position)}
+      onClick={() => trackBanniere('coaching-prive', position)}
       className={className}
     >
       {texte}
@@ -48,10 +41,8 @@ export default function PromoBanner() {
       {/* ── Mobile ── */}
       <div className="flex md:hidden items-center justify-center gap-3">
         <div className="flex flex-col items-center leading-tight text-center">
-          <span className="text-xs font-medium tracking-wide">🖤 Black Friday : l’année à −30 % + coaching privé</span>
-          <span className="text-2xs text-cream/70 tracking-wide">
-            Code <span className="font-semibold text-cream select-all">{CODE}</span> · jusqu’au 30/11
-          </span>
+          <span className="text-xs font-medium tracking-wide">🎁 30 min de coaching privé offertes</span>
+          <span className="text-2xs text-cream/70 tracking-wide">avec l’abonnement annuel, en visio avec Alice</span>
         </div>
         {lien(
           'mobile',
@@ -63,9 +54,8 @@ export default function PromoBanner() {
       {/* ── Desktop ── */}
       <div className="hidden md:flex items-center justify-center gap-4">
         <p className="text-xs tracking-wide text-cream/90">
-          <span className="font-medium uppercase tracking-widest mr-2 text-cream">🖤 Black Friday</span>
-          L’année à −30 % <span className="font-semibold text-cream">+ 30 min de coaching privé</span> avec Alice. Code{' '}
-          <span className="font-semibold text-cream select-all">{CODE}</span>, 7 jours d’essai gratuits, jusqu’au 30 novembre.
+          <span className="font-medium uppercase tracking-widest mr-2 text-cream">🎁 Offert</span>
+          <span className="font-semibold text-cream">30 min de coaching privé</span> en visio avec Alice avec l’abonnement annuel, après tes 7 jours d’essai gratuits.
         </p>
         {lien(
           'desktop',
