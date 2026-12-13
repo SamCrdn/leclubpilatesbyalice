@@ -91,7 +91,7 @@ export const postBySlugQuery = groq`
   }
 `
 
-// Articles pour le bloc « À lire » des pages cours (filtrés par page avec coursPourArticle)
+// Articles pour le bloc « À lire » des pages cours et « À lire aussi » des articles (filtrés avec coursPourArticle)
 export const postsForCoursQuery = groq`
   *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
     title,

@@ -7,8 +7,9 @@ import BookGallery from '@/components/ui/BookGallery'
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.leclubpilates.com'
 
 export const metadata: Metadata = {
-  title: 'Mon cahier Pilates au mur, le livre d\'Alice Parquet',
-  description: 'Alice Parquet signe son premier livre aux éditions Solar : Pilates au mur, exercices ciblés et programme 30 jours. Méthode fun et efficace. Disponible sur Amazon et Fnac.',
+  // Requête visée : « livre pilates » (étude mots-clés n°10, 320 recherches/mois)
+  title: 'Livre Pilates : Mon cahier Pilates au mur, d\'Alice Parquet',
+  description: 'Un livre de Pilates pour pratiquer chez soi : exercices au mur, séances ciblées et défi 30 jours, par Alice Parquet (éditions Solar). Dès 8,90 €.',
   alternates: { canonical: `${siteUrl}/livre` },
   openGraph: {
     title: 'Mon cahier Pilates au mur, le livre d\'Alice Parquet',
@@ -95,6 +96,22 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
+      name: 'Quel livre de Pilates choisir pour débuter ?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Pour débuter chez soi, choisis un livre qui explique les fondamentaux (respiration, placement du bassin, centre) et propose des séances courtes et progressives, avec des schémas clairs. C\'est le principe de Mon cahier Pilates au mur : le mur sert de repère pour bien se placer, sans matériel.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Le livre contient-il des exercices de Pilates à faire chez soi ?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Oui. Le livre rassemble des exercices de Pilates au mur à faire chez soi : les fondamentaux, des séances ciblées (ventre, fessiers, renforcement global), des routines d\'étirement et un défi de 30 jours.',
+      },
+    },
+    {
+      '@type': 'Question',
       name: 'Combien coûte le livre Pilates au mur d\'Alice Parquet ?',
       acceptedAnswer: {
         '@type': 'Answer',
@@ -153,7 +170,7 @@ export default function LivrePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-end">
 
             <div>
-              <p className="eyebrow mb-6 text-cream/40" data-animate>Éditions Solar</p>
+              <p className="eyebrow mb-6 text-cream/40" data-animate>Livre de Pilates · Éditions Solar</p>
               <h1
                 className="font-display font-light leading-[0.95] text-cream mb-6"
                 data-animate
@@ -382,9 +399,9 @@ export default function LivrePage() {
                   desc: 'Plus de 350 cours en ligne pour tous les niveaux.',
                 },
                 {
-                  href: '/about',
-                  label: 'Le Studio',
-                  desc: 'Découvrez l\'histoire d\'Alice et sa méthode.',
+                  href: '/blog/pilates-wall-tendance',
+                  label: '10 exercices au mur',
+                  desc: 'Une séance gratuite de Pilates au mur pour débuter.',
                 },
               ].map((link, i) => (
                 <Link

@@ -38,7 +38,7 @@ Ton éditorial d'Alice :
 - Jamais commercial : on informe et inspire, on ne vend pas
 - Phrases courtes et aérées, pas de blocs compacts
 - Intertitres accrocheurs mais jamais clickbait
-- Maximum 2 liens internes, naturellement intégrés
+- 2 à 4 liens internes dans le texte, naturellement intégrés (articles du blog proches du sujet + page cours correspondante)
 - Fin d'article : phrase d'invitation douce, jamais de CTA agressif
 - Sujets de santé (douleurs, grossesse, post-partum, pathologies) : jamais de diagnostic ni de promesse de guérison, rappeler de demander l'avis d'un professionnel de santé
 `.trim()
@@ -59,12 +59,18 @@ export type ArticlePlan = {
   faqItems: FaqItem[]
 }
 
+export type ArticleExistant = { title: string; slug: string }
+
 export type GeneratedArticle = {
   plan: ArticlePlan
   body: PTBlock[]
 }
 
-async function planArticle(client: Anthropic, topic: Topic): Promise<ArticlePlan> {
+async function planArticle(client: Anthropic, topic: Topic, articles: ArticleExistant[]): Promise<ArticlePlan> {
+  const listeArticles = articles.length > 0
+    ? `Articles déjà publiés sur le blog (titre : URL) :\n${articles.map(a => `- ${a.title} : https://www.leclubpilates.com/blog/${a.slug}`).join('\n')}`
+    : ''
+
   const msg = await client.messages.create({
     model: 'claude-opus-4-6',
     max_tokens: 2000,
@@ -76,7 +82,13 @@ ${SITE_CONTEXT}
 
 Sujet : "${topic.subject}"
 Longueur : ${topic.length === 'short' ? 'court (600–800 mots, 3–4 min de lecture)' : 'long (1000–1400 mots, 7–9 min de lecture)'}
-${topic.internalLinks ? `Liens internes suggérés :\n${topic.internalLinks.map(l => `- ${l.label} : ${l.url}`).join('\n')}` : 'Pas de liens internes imposés — choisis 0 à 2 si naturellement pertinents.'}
+${topic.internalLinks ? `Liens internes suggérés :\n${topic.internalLinks.map(l => `- ${l.label} : ${l.url}`).join('\n')}` : ''}
+${listeArticles}
+
+Liens internes : prévois 2 à 4 liens dans "internalLinks", dans des sections différentes :
+- 1 ou 2 liens vers les articles déjà publiés ci-dessus les plus proches du sujet (URL exacte de la liste, jamais inventée) ;
+- 1 lien vers la page cours du site qui correspond le mieux au sujet.
+Ancres descriptives qui disent de quoi parle la page liée (par exemple « programme Pilates débutant sur 4 semaines »), jamais « cliquez ici ».
 
 Réponds UNIQUEMENT avec ce JSON (sans balises markdown) :
 {
@@ -157,10 +169,16 @@ Règles Markdown :
   return msg.content[0].type === 'text' ? msg.content[0].text : ''
 }
 
-export async function runPipeline(topic: Topic): Promise<GeneratedArticle> {
+export async function runPipeline(topic: Topic, articles: ArticleExistant[] = []): Promise<GeneratedArticle> {
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
-  const plan = await planArticle(client, topic)
+  const plan = await planArticle(client, topic, articles)
+  // Garde-fou : un lien vers le blog doit viser un article qui existe vraiment
+  const slugs = new Set(articles.map(a => a.slug))
+  plan.internalLinks = (plan.internalLinks ?? []).filter(l => {
+    const m = l.url.match(/\/blog\/([^/?#]+)/)
+    return !m || slugs.has(m[1])
+  })
   const markdown = await writeArticle(client, topic, plan)
   const body = markdownToPortableText(markdown)
 

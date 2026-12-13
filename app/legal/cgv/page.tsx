@@ -72,9 +72,6 @@ export default function CGVPage() {
               <p>
                 Conformément à l&apos;article L.221-28 du Code de la consommation, <strong className="font-normal text-cocoa">le droit de rétractation de 14 jours ne s&apos;applique pas</strong> aux contenus numériques fournis immédiatement après la souscription, dès lors que vous avez expressément renoncé à ce droit en cochant la case correspondante lors de votre inscription.
               </p>
-              <p className="mt-3">
-                Si vous n&apos;avez pas accédé aux contenus dans les 14 jours suivant la souscription, vous pouvez exercer votre droit de rétractation en nous contactant à <a href="mailto:leclubpilates@gmail.com" className="underline underline-offset-2 hover:text-cocoa">leclubpilates@gmail.com</a>.
-              </p>
             </div>
 
             <div>

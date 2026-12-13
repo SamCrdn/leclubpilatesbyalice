@@ -50,10 +50,12 @@ export default function HeroSection() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         poster="/images/hero-poster.jpg"
         aria-hidden="true"
       >
+        {/* Version mobile légère (540 Ko) */}
+        <source src="/videos/video-hero-pilates-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
         <source src="/videos/video-hero-pilates.webm" type="video/webm" />
         <source src="/videos/video-hero-pilates.mp4" type="video/mp4" />
       </video>

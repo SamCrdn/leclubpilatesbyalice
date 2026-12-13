@@ -28,10 +28,10 @@ export default function CookieBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Gestion des cookies"
-      className="fixed bottom-0 inset-x-0 z-50 bg-cocoa text-cream px-6 py-5 md:py-4 shadow-lg"
+      className="fixed bottom-0 inset-x-0 z-50 bg-cocoa text-cream px-6 py-4 shadow-lg"
     >
       <div className="section-wrapper flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-        <p className="text-sm font-light text-cream/80 flex-1">
+        <p className="text-xs md:text-sm font-light text-cream/80 flex-1">
           Nous utilisons des cookies pour mesurer l&apos;audience et améliorer votre expérience.{' '}
           <a href="/legal/confidentialite" className="underline underline-offset-2 hover:text-cream transition-colors">
             En savoir plus

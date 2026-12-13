@@ -12,11 +12,24 @@ function PinterestIcon() {
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.leclubpilates.com'
 
+// Liens écrits dans le HTML de chaque page : maillage interne vers les pages cours (audit SEO 26/11/2026)
+const coursLinks = [
+  { href: '/cours-de-pilates',           label: 'Cours de Pilates en ligne' },
+  { href: '/cours-de-pilates/debutant',  label: 'Pilates débutant'          },
+  { href: '/cours-de-pilates/dos',       label: 'Pilates pour le dos'       },
+  { href: '/cours-de-pilates/prenatal',  label: 'Pilates prénatal'          },
+  { href: '/cours-de-pilates/abdos',     label: 'Pilates abdos'             },
+  { href: '/cours-de-pilates/wall',      label: 'Pilates au mur'            },
+  { href: '/cours-de-pilates/full-body', label: 'Pilates full body'         },
+  { href: '/cours-de-pilates/reformer',  label: 'Pilates Reformer'          },
+]
+
 const studioLinks = [
-  { href: `${APP_URL}/`,    label: 'Nos cours',      external: true },
   { href: `${APP_URL}/join`, label: 'Abonnements',   external: true },
   { href: '/about',          label: 'À propos'                      },
   { href: '/profs',          label: 'Les professeurs'               },
+  { href: '/livre',          label: 'Le livre Pilates au mur'       },
+  { href: '/retraite',       label: 'Retraite Pilates à Ibiza'      },
   { href: '/blog',           label: 'Blog & conseils'               },
 ]
 
@@ -36,7 +49,7 @@ export default function Footer() {
   return (
     <footer role="contentinfo" className="bg-cocoa text-cream/80">
       <div className="section-wrapper py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
 
           {/* Brand + Newsletter */}
           <div className="lg:col-span-2">
@@ -77,6 +90,20 @@ export default function Footer() {
               Conseils bien-être et nouveaux cours.
             </p>
             <NewsletterForm dark />
+          </div>
+
+          {/* Cours */}
+          <div>
+            <p className="text-xs text-cream/40 uppercase tracking-widest mb-5">Cours</p>
+            <ul className="flex flex-col gap-3">
+              {coursLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className="text-sm font-light text-cream/60 hover:text-cream transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Studio */}

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     'Plus de 350 cours de Pilates en ligne avec Alice et son équipe certifiée : débutant, dos, prénatal, au mur. Notés 5/5 sur Google. Essai gratuit 7 jours.',
   alternates: { canonical: siteUrl },
   openGraph: {
-    title: 'Cours de Pilates en ligne — Le Club Pilates',
+    title: 'Cours de Pilates en ligne, 7 jours gratuits',
     description: 'Cours de Pilates en ligne guidés par des expertes. Plus de 350 cours, essai gratuit 7 jours.',
     url: siteUrl,
     siteName: 'Le Club Pilates',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cours de Pilates en ligne — Le Club Pilates',
+    title: 'Cours de Pilates en ligne, 7 jours gratuits',
     description: 'Cours de Pilates en ligne guidés par des expertes. Plus de 350 cours, essai gratuit 7 jours.',
     images: [`${siteUrl}/images/og-image.jpg?v=2`],
   },
@@ -75,12 +75,7 @@ const jsonLd = {
       image: `${siteUrl}/images/og-image.jpg?v=2`,
       description: 'Studio de Pilates en ligne avec cours guidés par des expertes',
       priceRange: '€€',
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '5',
-        reviewCount: '81',
-        bestRating: '5',
-      },
+      // Pas d'AggregateRating : Google refuse les notes qu'une entreprise déclare sur elle-même (avis Google, pas recueillis sur le site). Audit SEO 26/11/2026.
     },
   ],
 }

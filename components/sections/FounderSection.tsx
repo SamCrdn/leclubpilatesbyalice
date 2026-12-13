@@ -11,8 +11,13 @@ export default function FounderSection() {
     const v = videoRef.current
     if (!v) return
     v.muted = true
-    // Relance la lecture si l'autoplay natif a échoué (ex : focus après navigation)
-    if (v.paused) v.play().catch(() => {})
+    // La vidéo (1,9 Mo) ne se charge qu'à l'approche de la section, pas à l'ouverture de la page
+    const obs = new IntersectionObserver(([entree]) => {
+      if (entree.isIntersecting) { if (v.paused) v.play().catch(() => {}) }
+      else if (!v.paused) v.pause()
+    }, { rootMargin: '300px 0px' })
+    obs.observe(v)
+    return () => obs.disconnect()
   }, [])
 
   return (
@@ -21,11 +26,11 @@ export default function FounderSection() {
       {/* Vidéo pleine largeur */}
       <video
         ref={videoRef}
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
+        poster="/images/alice-video-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover"
         aria-hidden="true"
       >

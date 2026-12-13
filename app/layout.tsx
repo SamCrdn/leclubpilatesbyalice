@@ -31,6 +31,7 @@ const dmMono = DM_Mono({
   weight: ['300', '400'],
   variable: '--font-dm-mono',
   display: 'swap',
+  preload: false, // petits libellés seulement : pas besoin de la précharger (6 polices préchargées → 4)
 })
 
 // ── Metadata ───────────────────────────────────────────
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     'pilates en ligne', 'cours pilates', 'studio pilates', 'pilates streaming',
     'programme pilates', 'pilates débutant', 'pilates renforcement musculaire',
   ],
-  authors: [{ name: 'Le Club Pilates' }],
+  authors: [{ name: 'Alice Parquet', url: `${siteUrl}/about` }],
   creator: 'Le Club Pilates',
   openGraph: {
     type: 'website',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
-  alternates: { canonical: siteUrl },
+  // Pas de canonical ici : chaque page déclare la sienne, sinon la page 404 en héritait (vers l'accueil)
 }
 
 export const viewport: Viewport = {

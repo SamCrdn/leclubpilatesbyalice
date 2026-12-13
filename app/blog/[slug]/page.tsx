@@ -5,11 +5,19 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { PortableText } from 'next-sanity'
 import { client, urlFor } from '@/lib/sanity'
-import { postBySlugQuery, allSlugsQuery } from '@/lib/sanity.queries'
+import { postBySlugQuery, allSlugsQuery, postsForCoursQuery } from '@/lib/sanity.queries'
 import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd'
 import EssaiLink from '@/components/ui/EssaiLink'
 import ArticleCoursCTA from '@/components/ui/ArticleCoursCTA'
-import { coursPourArticle } from '@/lib/blog/coursPourArticle'
+import { coursPourArticle, COURS } from '@/lib/blog/coursPourArticle'
+
+type PostLie = { title: string; slug: string; topicSubject?: string | null; readTime?: string }
+
+/** Image de partage : l'image Sanity de l'article, sinon celle de sa page cours (1200×675). */
+function imageArticle(post: any, siteUrl: string) {
+  if (post.mainImage) return { url: urlFor(post.mainImage).width(1200).height(675).url(), width: 1200, height: 675 }
+  return { url: `${siteUrl}${coursPourArticle(post).image}`, width: 1200, height: 675 }
+}
 
 export const revalidate = 3600
 
@@ -27,18 +35,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await client.fetch(postBySlugQuery, { slug })
   if (!post) return {}
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.leclubpilates.com'
+  const image = imageArticle(post, siteUrl)
   return {
     title: post.title,
     description: post.excerpt,
+    authors: [{ name: 'Alice Parquet', url: `${siteUrl}/about` }],
     alternates: { canonical: `${siteUrl}/blog/${post.slug}` },
     openGraph: {
+      type: 'article',
       title: post.title,
       description: post.excerpt,
       url: `${siteUrl}/blog/${post.slug}`,
-      ...(post.mainImage && {
-        images: [{ url: urlFor(post.mainImage).width(1200).height(630).url(), width: 1200, height: 630 }],
-      }),
+      publishedTime: post.publishedAt,
+      modifiedTime: post._updatedAt ?? post.publishedAt,
+      authors: [`${siteUrl}/about`],
+      images: [{ ...image, alt: post.title }],
     },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt, images: [image.url] },
   }
 }
 
@@ -73,6 +86,14 @@ const ptComponents = {
       <blockquote className="border-l-2 border-sand pl-6 my-8 font-display text-xl font-light italic text-cocoa/60">{children}</blockquote>
     ),
   },
+  list: {
+    bullet: ({ children }: any) => <ul className="list-disc pl-6 mb-5 space-y-2 text-cocoa/70 font-light leading-relaxed marker:text-sand-dark">{children}</ul>,
+    number: ({ children }: any) => <ol className="list-decimal pl-6 mb-5 space-y-2 text-cocoa/70 font-light leading-relaxed marker:text-sand-dark">{children}</ol>,
+  },
+  listItem: {
+    bullet: ({ children }: any) => <li className="pl-1">{children}</li>,
+    number: ({ children }: any) => <li className="pl-1">{children}</li>,
+  },
   marks: {
     strong: ({ children }: any) => <strong className="font-medium text-cocoa">{children}</strong>,
     em: ({ children }: any) => <em className="italic">{children}</em>,
@@ -98,8 +119,18 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound()
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.leclubpilates.com'
+  const cours = coursPourArticle(post)
 
-  const body: Array<{ style?: string }> = post.body ?? []
+  // « À lire aussi » : articles du même thème (même page cours), complétés par les plus récents
+  const tous: PostLie[] = await client.fetch(postsForCoursQuery).catch(() => [])
+  const autres = tous.filter(p => p.slug !== post.slug)
+  const memeTheme = autres.filter(p => coursPourArticle(p).slug === cours.slug)
+  const aLire = [...memeTheme, ...autres.filter(p => !memeTheme.includes(p))].slice(0, 3)
+
+  // Séparateurs Markdown « --- » restés en texte dans les anciens articles : on ne les affiche pas
+  post.body = (post.body ?? []).filter((b: any) =>
+    !(b._type === 'block' && /^(-{3,}|\*{3,}|_{3,})$/.test((b.children ?? []).map((c: any) => c.text ?? '').join('').trim())))
+  const body: Array<{ style?: string }> = post.body
   const h2 = body.map((b, i) => (b.style === 'h2' ? i : -1)).filter(i => i >= 0)
   const coupure = h2.length >= 2 ? h2[1] : body.length
 
@@ -111,9 +142,9 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: post.publishedAt,
     url: `${siteUrl}/blog/${post.slug}`,
     dateModified: post._updatedAt ?? post.publishedAt,
-    author: { '@type': 'Person', name: 'Alice', url: `${siteUrl}/about` },
+    author: { '@type': 'Person', name: 'Alice Parquet', url: `${siteUrl}/about` },
     publisher: { '@type': 'Organization', name: 'Le Club Pilates', url: siteUrl },
-    ...(post.mainImage && { image: urlFor(post.mainImage).width(1200).height(630).url() }),
+    image: imageArticle(post, siteUrl).url,
   }
 
   const faqJsonLd = post.faq?.length > 0 ? {
@@ -181,22 +212,40 @@ export default async function BlogPostPage({ params }: Props) {
           {/* Contenu, avec l'encadré « Pour aller plus loin » juste avant la 2e section (ou à la fin s'il y en a moins de 2) */}
           <div className="prose-custom">
             {post.body && <PortableText value={post.body.slice(0, coupure)} components={ptComponents} />}
-            <ArticleCoursCTA cours={coursPourArticle(post)} />
+            <ArticleCoursCTA cours={cours} />
             {post.body && coupure < post.body.length && <PortableText value={post.body.slice(coupure)} components={ptComponents} />}
           </div>
 
-          {/* Maillage interne — cours associés */}
+          {/* Maillage interne : articles du même thème */}
+          {aLire.length > 0 && (
+            <div className="mt-14 pt-10 border-t border-sand/30">
+              <p className="text-xs tracking-[0.15em] uppercase text-cocoa/40 font-light mb-5">À lire aussi</p>
+              <ul className="flex flex-col gap-3">
+                {aLire.map(p => (
+                  <li key={p.slug}>
+                    <Link href={`/blog/${p.slug}`} className="font-display text-xl font-light text-cocoa underline underline-offset-4 decoration-sand hover:opacity-70 transition-opacity">
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Maillage interne : les 7 pages cours, celle du thème en premier */}
           <div className="mt-14 pt-10 border-t border-sand/30">
-            <p className="text-xs tracking-[0.15em] uppercase text-cocoa/40 font-light mb-5">Nos programmes</p>
+            <p className="text-xs tracking-[0.15em] uppercase text-cocoa/40 font-light mb-5">Nos cours de Pilates en ligne</p>
             <ul className="grid grid-cols-2 gap-2 text-sm font-light">
               {[
-                { label: 'Pilates débutant',  href: '/cours-de-pilates/debutant' },
-                { label: 'Pilates pour le dos', href: '/cours-de-pilates/dos' },
-                { label: 'Wall Pilates',       href: '/cours-de-pilates/wall' },
-                { label: 'Pilates prénatal',   href: '/cours-de-pilates/prenatal' },
-                { label: 'Full Body Pilates',  href: '/cours-de-pilates/full-body' },
-                { label: 'Tous les cours',     href: '/cours-de-pilates' },
-              ].map(({ label, href }) => (
+                { label: 'Pilates débutant',    href: COURS.debutant.href },
+                { label: 'Pilates pour le dos', href: COURS.dos.href },
+                { label: 'Pilates abdos',       href: COURS.abdos.href },
+                { label: 'Pilates prénatal',    href: COURS.prenatal.href },
+                { label: 'Pilates au mur',      href: COURS.wall.href },
+                { label: 'Pilates full body',   href: COURS['full-body'].href },
+                { label: 'Pilates Reformer',    href: COURS.reformer.href },
+                { label: 'Tous les cours',      href: COURS.hub.href },
+              ].sort((a, b) => Number(b.href === cours.href) - Number(a.href === cours.href)).map(({ label, href }) => (
                 <li key={href}>
                   <Link href={href} className="text-cocoa/60 hover:text-cocoa underline underline-offset-2 transition-colors">
                     {label}

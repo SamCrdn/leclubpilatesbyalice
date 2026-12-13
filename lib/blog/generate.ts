@@ -17,7 +17,11 @@ export async function generateDraft(sanity: Pick<SanityClient, 'fetch' | 'create
   const topic = pickTopic(usedSubjects)
   console.log(`📝 Sujet : "${topic.subject}" (catégorie : ${topic.category})`)
 
-  const { plan, body } = await runPipeline(topic)
+  // Articles publiés (hors brouillons), pour les liens entre articles
+  const articles: Array<{ title: string; slug: string }> = await sanity.fetch(
+    `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc) { title, "slug": slug.current }`
+  )
+  const { plan, body } = await runPipeline(topic, articles)
   console.log(`✅ Article rédigé : "${plan.title}"`)
 
   // Filet de sécurité : aucun lien vers les pages de l'app (non suivies, retirées de Google)

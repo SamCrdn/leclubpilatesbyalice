@@ -1,9 +1,32 @@
 # Audit SEO Complet — Le Club Pilates
-*Mis à jour : 28 juin 2026 — Corrections post-audit : robots.txt, doublons blog, vidéo hero, sitemap*
+*Mis à jour : 11 décembre 2026, corrections du 2e audit (mesures du 26/11/2026)*
 
 ---
 
 ## TODO SEO
+
+### 🔴 Audit du 26 novembre 2026 (score estimé 74 à 80/100)
+
+Code (fait le 11/12/2026, à mettre en ligne) :
+- [x] **P1 Menu « Cours » et « Le Studio » invisibles pour Google** : les sous-menus sont maintenant dans le HTML de chaque page, masqués en CSS (`components/layout/Header.tsx`). Vérifié : `curl /about | grep -c cours-de-pilates` donne 24 liens (8 pages différentes).
+- [x] **P1 Footer** : colonne « Cours » avec les 7 pages + hub, et liens Livre et Retraite (`components/layout/Footer.tsx`).
+- [x] **P1 Liens entre articles** : bloc « À lire aussi » (3 articles du même thème) en bas de chaque article ; bloc cours passé de 6 à 8 liens (Abdos et Reformer ajoutés, page du thème en premier) ; le pipeline IA reçoit la liste des articles publiés et place 2 à 4 liens dans le texte, dont 1 ou 2 vers des articles existants (`lib/blog/pipeline.ts`, `generate.ts`, slugs inventés filtrés).
+- [x] **P2 Images des articles** : image 1200×675 par thème (`public/images/blog/article-*.jpg`), visible dans l'encadré du milieu, déclarée en og:image, twitter et BlogPosting `image` quand l'article n'a pas d'image Sanity.
+- [x] **P2 /cours-de-pilates** : 182 → environ 860 mots ; les 7 cours (avant : 4 + 6 cartes vers l'app), guide « Quelle séance choisir », séance en pratique, prix, FAQ (FAQPage), images en `next/image`. Requête visée : « séance de Pilates en ligne » ; l'accueil garde « cours de Pilates en ligne ». Infos fausses retirées (Mama « 12 mois », volumes de recherche affichés aux visiteurs).
+- [x] **P2 Vitesse mobile** : vidéo de /retraite en version mobile 1,1 Mo (au lieu de 7,4 Mo) + `preload="none"` ; vidéo d'accueil mobile 540 Ko + `preload="metadata"` ; vidéo d'Alice chargée seulement à l'approche de la section (poster ajouté) ; DM Mono non préchargée (6 → 4 polices) ; bandeau cookies plus petit sur mobile.
+- [x] **P2 Données structurées** : AggregateRating retiré de l'accueil ; auteur « Alice Parquet » (articles, retraite, meta author) ; `maximumAttendeeCapacity` retiré de /retraite (aucune limite affichée).
+- [x] **P3** : canonical retiré du layout (la 404 n'en a plus) ; `poweredByHeader: false` ; cache 30 jours sur /images, /videos et /_next/image ; `public/llms.txt` ; date du hub mise à jour dans le sitemap.
+
+À faire à la main :
+- [ ] **P2 app.leclubpilates.com** : vérifié dans Search Console le 13/12 (la propriété domaine couvre déjà l'app). Sur 3 mois : les 259 séances `/programs/` = 16 clics, 1 200 impressions, position 21 ; les catégories = 1 clic. **Noindex justifié** : à régler dans Uscreen (sessions en noindex + retrait du sitemap de l'app). Garder `/join` (48 clics).
+- [x] **P2 Articles en concurrence** (vérifié le 13/12) : « cours de pilates (en ligne) » = accueil (position 3,3) ; « pilate reformer » = article Reformer (62 400 impressions, position 9) ; débutant partagé entre /cours-de-pilates/debutant (484 impr.) et 2 articles, full body entre la page cours (330) et l'article (220), abdos porté par l'article ventre plat (813). Pas de conflit grave ; les vagues SEO séparent les intentions.
+- [x] **P2 Liens dans le texte** : les 10 articles les plus visités (Search Console, 3 mois) ont des liens ajoutés, en brouillon (5 via les vagues, 5 via `liens-0x`). Les 41 autres : à faire si besoin.
+- [ ] **P2 Vraies images dans Sanity** (`mainImage`), au moins pour les articles d'exercices.
+- [ ] **P3 http → https://www en une seule redirection** (réglage Vercel, Domains).
+- [ ] **P3 Contraste** du texte clair sur fond crème.
+- [x] **Mots-clés (étude Ahrefs du 26/11)** : tableau complet récupéré, vagues 1 à 3 rédigées en brouillons Sanity le 13/12 (36 textes). Détail et suivi : `SEO_MOTS_CLES_2026-11.md`.
+- [ ] **Relire et publier les brouillons** dans Sanity Studio, puis faire la passe de liens entre nouveaux articles.
+- [ ] Remesurer Lighthouse mobile (/retraite, /cours-de-pilates, accueil) après la mise en ligne.
 
 ### 🔴 Priorité absolue — Audit 17 juin 2026 (score technique : 74/100)
 

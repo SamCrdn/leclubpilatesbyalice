@@ -173,13 +173,15 @@ export const TOPICS: Topic[] = [
   { subject: 'Pilates et musculation : rivaux ou complémentaires ?', category: 'Pilates', length: 'long', internalLinks: [L.fullBody] },
   { subject: 'Garder une routine sportive pendant les fêtes, sans culpabiliser', category: 'Conseils', length: 'short', internalLinks: [L.hub] },
   // Semaine du 22/12
-  { subject: 'Pilates à 50 ans et plus : commencer en toute sécurité', category: 'Conseils', length: 'long', internalLinks: [L.debutant] },
+  // « Pilates à 50 ans et plus » retiré le 13/12/2026 : recherche portée par /blog/pilates-a-40-ans-pourquoi-commencer, retravaillé en « Pilates senior » (étude mots-clés n°28)
+  { subject: 'Pilates et natation : le duo idéal pour un corps fort et souple', category: 'Conseils', length: 'short', internalLinks: [L.fullBody] },
   { subject: 'Fer et fatigue chez les femmes sportives : les bons réflexes alimentaires', category: 'Nutrition', length: 'short', internalLinks: [L.hub] },
   { subject: 'Douleurs de nuque et cervicales : le Pilates pour le télétravail', category: 'Bien-être', length: 'long', internalLinks: [L.dos] },
   // Semaine du 29/12
   { subject: 'Reprendre le sport en janvier : un plan Pilates de 4 semaines pour débuter', category: 'Conseils', length: 'long', internalLinks: [L.debutant] },
   { subject: 'Pilates flow : définition, bienfaits et comment s\'y mettre', category: 'Pilates', length: 'short', internalLinks: [L.hub] },
-  { subject: 'Pilates 10 minutes par jour : est-ce suffisant pour avoir des résultats ?', category: 'Conseils', length: 'short', internalLinks: [L.hub] },
+  // « 10 minutes par jour » retiré le 13/12/2026 : recherche portée par /blog/frequence-pilates-resultats (étude mots-clés n°55)
+  { subject: 'Pilates en voyage : une routine de 15 minutes sans matériel', category: 'Conseils', length: 'short', internalLinks: [L.hub] },
   // Semaine du 05/01
   { subject: 'Pilates en studio ou en ligne : comment choisir', category: 'Conseils', length: 'long', internalLinks: [L.hub, L.reformer] },
   { subject: 'Le transverse : le muscle profond clé d\'un ventre plat et d\'un dos solide', category: 'Pilates', length: 'long', internalLinks: [L.abdos] },

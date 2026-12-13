@@ -5,6 +5,11 @@
 
 ---
 
+## 🔴 Spam du formulaire de contact
+
+- [x] **Anti-spam invisible** (11/12/2026, à mettre en ligne) : jeton signé + délai de 3 s + champ piège + contrôles serveur (`lib/antispam.ts`, `app/api/contact/route.ts`). Testé en local : 6 cas de robot bloqués. Aucun service tiers ni cookie. Si du spam passe encore : Cloudflare Turnstile (compte Cloudflare gratuit à créer).
+- [ ] Après mise en ligne : envoyer un vrai message test depuis /contact et vérifier sa réception ; suivre les `[contact] message bloqué` dans les logs Vercel.
+
 ## 🔴 Plan essais gratuits (étude du 14/11/2026)
 
 - [x] **#1 Stopper les doublons du pipeline** (15/11) — Les 51 sujets de `lib/blog/topics.ts` étaient épuisés fin septembre et `pickTopic()` recommençait la liste → ~26 doublons sur 77 articles publiés (16 sujets). `pickTopic()` lève maintenant une erreur s'il n'y a plus de sujet libre, et la génération refuse un slug déjà pris. Logique commune dans `lib/blog/generate.ts`, utilisée par `scripts/generate-article.ts` et `/api/generate-article` (la route tirait au hasard sans exclure les sujets publiés ni enregistrer `topicSubject`). ⚠️ Plus aucun article généré tant que de nouveaux sujets ne sont pas ajoutés.
@@ -30,7 +35,7 @@
 - [x] **#10 Dates du sitemap** (15/11, en ligne au commit) — `app/sitemap.ts` : pages modifiées datées du 15/11, et chaque article daté de sa dernière modification Sanity (`_updatedAt`).
 - [ ] **#11** — Compteur de visites sans cookie (facultatif).
 - [x] **Search Console, 404** (15/11) — Sur 51 URL en 404, seules 2 sont du site : `/home` → `/` et `/retraite/ibiza` → `/retraite` (301 dans `next.config.js`). Les 49 autres sont dans l'app Uscreen (fils de commentaires `/contents/…/replies`, programmes supprimés) : rien à faire côté site.
-- [ ] **Search Console, « Explorée, actuellement non indexée » (18)** — vérifier si ce sont des articles (lecture interrompue, Chrome ne répondait plus). (« Indexée malgré robots.txt » = 1 page de paiement Uscreen `app.leclubpilates.com/checkout/new?o=198380`, rien à faire.)
+- [x] **Search Console, indexation** (vérifié le 13/12) : « Explorée, non indexée » = 47 (41 pages de l'app, 5 fichiers de polices, 1 ancienne URL déjà redirigée), « 404 » = 44 (43 app + `/retraite/ibiza`, redirection 308 vérifiée), « autre 4xx » = 9 (commentaires de l'app), « doublons » = 2 (app). **Rien à corriger côté site.**
 - [x] **Mise en ligne du 15/11/2026** (commit 56a1828) : date de référence pour le KPI 3 (`blog-milieu`) et Search Console.
 
 ## 🔴 P0 — Blocage SEO critique (audit 17/06/2026)

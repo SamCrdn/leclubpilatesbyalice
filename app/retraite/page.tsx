@@ -59,12 +59,11 @@ const eventJsonLd = {
   },
   performer: {
     '@type': 'Person',
-    name: 'Alice',
+    name: 'Alice Parquet',
     url: `${siteUrl}/about`,
   },
   image: `${siteUrl}/images/Retraites/retraite-pilates-ibiza-villa.jpg`,
   url: `${siteUrl}/retraite`,
-  maximumAttendeeCapacity: 10,
 }
 
 // ── Image selections ──────────────────────────────────────────────────────────
@@ -167,10 +166,12 @@ export default async function RetraitePage() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           poster="/images/Retraites/retraite-pilates-ibiza-villa.jpg"
           aria-hidden="true"
         >
+          {/* Version mobile légère (1,1 Mo au lieu de 7,4 Mo) */}
+          <source src="/videos/retraite-pilates-ibiza-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
           <source src="/videos/retraite-pilates-ibiza.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-t from-cocoa/75 via-cocoa/20 to-transparent" aria-hidden="true" />

@@ -71,7 +71,7 @@ Après chaque modification de composant ou de page, ouvrir automatiquement http:
 - `/` — Homepage
 - `/about` — About (Alice)
 - `/profs` — Team
-- `/cours-de-pilates/` — Hub landing page (redirected from `/classes`)
+- `/cours-de-pilates/` — Hub (redirected from `/classes`), vise « séance de Pilates en ligne » (l'accueil garde « cours de Pilates en ligne ») : 7 cours, guide de choix, prix, FAQ
 - `/cours-de-pilates/debutant` `/dos` `/prenatal` `/wall` `/full-body` `/reformer` — Specialty landing pages
 - `/retraite` — Retraite Ibiza, du 2 au 6 juin 2027 (contenu dans le code, pas de fiche Sanity ; sans limite de participants affichée)
 - `/livre` — Livre "Mon cahier Pilates au mur" (éditions Solar, avril 2025) — galerie, FAQ, maillage vers /cours-de-pilates/wall
@@ -92,7 +92,7 @@ Scroll-reveal animations use `[data-animate]` attributes on elements — the `Sc
 
 ### Forms
 
-- Contact form (`app/contact/ContactForm.tsx`) → `POST /api/contact` → **Brevo** SMTP
+- Contact form (`app/contact/ContactForm.tsx`) → `POST /api/contact` → **Brevo** SMTP. Anti-spam invisible (`lib/antispam.ts`) : jeton signé demandé au chargement (`GET /api/contact`, 3 s minimum avant envoi), champ piège `website`, sujet/email/longueur vérifiés, plus de 2 liens refusé. Les robots reçoivent `ok` sans envoi ; motif dans les logs Vercel (`[contact] message bloqué`)
 - Newsletter form (`components/ui/NewsletterForm.tsx`) → `POST /api/newsletter` → **Brevo** contacts list
 
 ### Blog (Sanity CMS)
@@ -104,6 +104,8 @@ Scroll-reveal animations use `[data-animate]` attributes on elements — the `Sc
 - `lib/blog/coursPourArticle.ts` — associe un article à sa page cours (titre + `topicSubject`). Utilisé par l'encadré `ArticleCoursCTA` (milieu d'article, position GA `blog-milieu`) et le bloc `ArticlesLies` (« À lire » sur les pages cours).
 - `lib/blog/liensApp.ts` — remplace les liens vers `app.leclubpilates.com/programs|categories` par les pages cours (les articles ne doivent jamais lier ces pages de l'app).
 - Blog pages use ISR; Sanity webhook triggers Vercel revalidation on publish/update/delete
+- Les articles affichent les listes à puces et numérotées (`list`/`listItem` dans `app/blog/[slug]/page.tsx`).
+- Travail SEO par mots-clés : `SEO_MOTS_CLES_2026-11.md` (étude Ahrefs, 116 pages, état des vagues). Outils de brouillons Sanity hors repo : `..leclubpilates-sauvegardesagues` (`brouillon.ts`, `ajout.ts`, à lancer depuis le repo avec `NODE_OPTIONS=--use-system-ca npx tsx`). Ne jamais écrire dans un article publié : toujours un brouillon `drafts.<id>`.
 
 ### SEO
 
@@ -140,6 +142,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | `NEXT_PUBLIC_SANITY_DATASET` | Sanity dataset (default: `production`) |
 | `SANITY_API_TOKEN` | Sanity Editor token (write access for article generation) |
 | `ANTHROPIC_API_KEY` | Anthropic API key (AI article generation) |
+| `CONTACT_FORM_SECRET` | Optionnel : clé de signature du jeton anti-spam du contact (par défaut `BREVO_API_KEY`) |
 | `CRON_SECRET` | Secret protecting `POST /api/generate-article` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 Measurement ID (`G-1EPTX63F02`) |
 | `NEXT_PUBLIC_BEHOLD_FEED_ID` | Behold Instagram feed ID |
@@ -164,6 +167,7 @@ Copy `.env.example` to `.env.local` and fill in:
 - Page `/essai` (lien en bio Instagram, essai gratuit 7 jours)
 - Page `/merci-depart` (après résiliation, événement GA `raison_depart`)
 - Vercel Speed Insights
+- Corrections du 2e audit SEO (11/12/2026) : sous-menus dans le HTML, footer avec les 7 cours, « À lire aussi » + 8 liens cours sur les articles, images de partage par thème (`public/images/blog/`), hub enrichi, vidéos mobiles légères, AggregateRating retiré, auteur Alice Parquet, `llms.txt`
 
 ## Still to do
 

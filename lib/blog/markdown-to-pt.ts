@@ -62,7 +62,7 @@ export function markdownToPortableText(markdown: string): PTBlock[] {
 
   for (const line of markdown.split('\n')) {
     const t = line.trim()
-    if (!t || t.startsWith('# ')) continue
+    if (!t || t.startsWith('# ') || /^(-{3,}|\*{3,}|_{3,})$/.test(t)) continue // titre H1 et séparateurs ---
 
     let style: PTBlock['style'] = 'normal'
     let content = t

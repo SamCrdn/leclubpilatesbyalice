@@ -116,11 +116,11 @@ export default function Header() {
                 onMouseEnter={() => setCoursOpen(true)}
                 onMouseLeave={() => setCoursOpen(false)}
               >
-                <button className={`flex items-center gap-1 text-xs tracking-[0.15em] uppercase transition-colors duration-300 font-body font-light ${'text-cocoa/70 hover:text-cocoa'}`}>
+                <button aria-expanded={coursOpen} className={`flex items-center gap-1 text-xs tracking-[0.15em] uppercase transition-colors duration-300 font-body font-light ${'text-cocoa/70 hover:text-cocoa'}`}>
                   Cours <ChevronDown size={12} className={`transition-transform duration-200 ${coursOpen ? 'rotate-180' : ''}`} />
                 </button>
-                {coursOpen && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 z-50">
+                {/* Toujours dans le HTML (lu par Google), masqué en CSS tant que le menu est fermé */}
+                <div className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 z-50 ${coursOpen ? '' : 'hidden'}`}>
                     <div className="bg-cream border border-cocoa/10 shadow-lg rounded-sm py-2 min-w-[180px]">
                       {coursItems.map(item => (
                         <Link
@@ -133,7 +133,6 @@ export default function Header() {
                       ))}
                     </div>
                   </div>
-                )}
               </div>
 
               {/* Dropdown Le Studio */}
@@ -142,11 +141,10 @@ export default function Header() {
                 onMouseEnter={() => setStudioOpen(true)}
                 onMouseLeave={() => setStudioOpen(false)}
               >
-                <button className={`flex items-center gap-1 text-xs tracking-[0.15em] uppercase transition-colors duration-300 font-body font-light ${'text-cocoa/70 hover:text-cocoa'}`}>
+                <button aria-expanded={studioOpen} className={`flex items-center gap-1 text-xs tracking-[0.15em] uppercase transition-colors duration-300 font-body font-light ${'text-cocoa/70 hover:text-cocoa'}`}>
                   Le Studio <ChevronDown size={12} className={`transition-transform duration-200 ${studioOpen ? 'rotate-180' : ''}`} />
                 </button>
-                {studioOpen && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 z-50">
+                <div className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 z-50 ${studioOpen ? '' : 'hidden'}`}>
                     <div className="bg-cream border border-cocoa/10 shadow-lg rounded-sm py-2 min-w-[160px]">
                       {studioItems.map(item => (
                         <Link
@@ -159,7 +157,6 @@ export default function Header() {
                       ))}
                     </div>
                   </div>
-                )}
               </div>
 
               {navLinks.map(({ href, label, external }) => external ? (
@@ -235,8 +232,7 @@ export default function Header() {
             >
               Cours <ChevronDown size={18} className={`transition-transform duration-200 ${coursOpenMobile ? 'rotate-180' : ''}`} />
             </button>
-            {coursOpenMobile && (
-              <div className="flex flex-col gap-3 mt-4 pl-4 border-l border-sand">
+            <div className={`flex-col gap-3 mt-4 pl-4 border-l border-sand ${coursOpenMobile ? 'flex' : 'hidden'}`}>
                 {coursItems.map(item => (
                   <Link
                     key={item.href}
@@ -247,8 +243,7 @@ export default function Header() {
                     {item.label}
                   </Link>
                 ))}
-              </div>
-            )}
+            </div>
           </div>
 
           {/* Le Studio accordion mobile */}
@@ -259,8 +254,7 @@ export default function Header() {
             >
               Le Studio <ChevronDown size={18} className={`transition-transform duration-200 ${studioOpenMobile ? 'rotate-180' : ''}`} />
             </button>
-            {studioOpenMobile && (
-              <div className="flex flex-col gap-3 mt-4 pl-4 border-l border-sand">
+            <div className={`flex-col gap-3 mt-4 pl-4 border-l border-sand ${studioOpenMobile ? 'flex' : 'hidden'}`}>
                 {studioItems.map(item => (
                   <Link
                     key={item.href}
@@ -271,8 +265,7 @@ export default function Header() {
                     {item.label}
                   </Link>
                 ))}
-              </div>
-            )}
+            </div>
           </div>
 
           {navLinks.map(({ href, label, external }, i) => external ? (

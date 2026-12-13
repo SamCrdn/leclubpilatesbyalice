@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { creerJeton, verifierJeton, ressembleASpam } from '@/lib/antispam'
+
+export const dynamic = 'force-dynamic'
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY
 const TO_EMAIL      = process.env.CONTACT_TO_EMAIL ?? 'contact@leclubpilates.com'
@@ -13,22 +16,45 @@ function escapeHtml(str: string) {
     .replace(/'/g, '&#39;')
 }
 
+const subjectLabels: Record<string, string> = {
+  abonnement: 'Question sur un abonnement',
+  technique:  'Problème technique',
+  programme:  'Aide pour choisir un programme',
+  autre:      'Autre',
+}
+
+/** Jeton anti-spam demandé par le formulaire à son affichage. */
+export async function GET() {
+  return NextResponse.json({ token: creerJeton() }, { headers: { 'Cache-Control': 'no-store' } })
+}
+
 export async function POST(req: NextRequest) {
   if (!BREVO_API_KEY) {
     return NextResponse.json({ error: 'Service indisponible' }, { status: 503 })
   }
 
-  const { name, email, subject, message } = await req.json()
+  const data = await req.json().catch(() => null)
+  if (!data || typeof data !== 'object') {
+    return NextResponse.json({ error: 'Requête invalide' }, { status: 400 })
+  }
+  const { name, email, subject, message, website, token } = data as Record<string, unknown>
 
-  if (!name?.trim() || !email?.trim() || !subject?.trim() || !message?.trim()) {
+  if (typeof name !== 'string' || typeof email !== 'string' || typeof subject !== 'string' || typeof message !== 'string'
+    || !name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
     return NextResponse.json({ error: 'Champs manquants' }, { status: 400 })
   }
 
-  const subjectLabels: Record<string, string> = {
-    abonnement: 'Question sur un abonnement',
-    technique:  'Problème technique',
-    programme:  'Aide pour choisir un programme',
-    autre:      'Autre',
+  // Anti-spam : on répond « ok » au robot (pour qu'il ne s'adapte pas) sans envoyer de mail
+  const refus =
+    (typeof website === 'string' && website.trim() ? 'champ piège rempli' : null) ??
+    verifierJeton(token) ??
+    (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ? 'email invalide' : null) ??
+    (!(subject in subjectLabels) ? 'sujet inconnu' : null) ??
+    (name.length > 100 || message.length > 5000 ? 'trop long' : null) ??
+    ressembleASpam(`${name} ${message}`)
+  if (refus) {
+    console.log(`[contact] message bloqué : ${refus}`)
+    return NextResponse.json({ ok: true })
   }
 
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {

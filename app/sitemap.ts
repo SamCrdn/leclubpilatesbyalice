@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl,                                     lastModified: new Date('2026-11-15'), changeFrequency: 'weekly',  priority: 1.0 },
     { url: `${siteUrl}/about`,                          lastModified: new Date('2026-03-27'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/profs`,                          lastModified: new Date('2026-03-27'), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${siteUrl}/cours-de-pilates`,               lastModified: new Date('2026-05-08'), changeFrequency: 'weekly',  priority: 0.9 },
+    { url: `${siteUrl}/cours-de-pilates`,               lastModified: new Date('2026-12-11'), changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${siteUrl}/retraite`,                       lastModified: new Date('2026-11-15'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/cours-de-pilates/debutant`,      lastModified: new Date('2026-11-15'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/cours-de-pilates/prenatal`,      lastModified: new Date('2026-11-15'), changeFrequency: 'monthly', priority: 0.9 },

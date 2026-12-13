@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import BreadcrumbJsonLd from '@/components/ui/BreadcrumbJsonLd'
 
@@ -9,6 +9,16 @@ export default function ContactForm() {
   const [form, setForm]     = useState({ name: '', email: '', subject: '', message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  // Anti-spam invisible : jeton signé demandé à l'affichage + champ piège que seuls les robots remplissent
+  const [token, setToken]   = useState('')
+  const [website, setWebsite] = useState('')
+
+  useEffect(() => {
+    fetch('/api/contact', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => setToken(d.token ?? ''))
+      .catch(() => {})
+  }, [])
 
   function validate() {
     const e: Record<string, string> = {}
@@ -25,12 +35,13 @@ export default function ContactForm() {
     const errs = validate()
     if (Object.keys(errs).length) { setErrors(errs); return }
     setErrors({})
+    if (!token) { setStatus('error'); return } // jeton anti-spam non reçu : on propose l'email plutôt que de perdre le message
     setStatus('loading')
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website, token }),
       })
       if (res.ok) setStatus('success')
       else throw new Error()
@@ -125,6 +136,13 @@ export default function ContactForm() {
                 <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={6}
                   className={`input-base resize-none ${errors.message ? 'border-red-300' : ''}`}
                   placeholder="Bonjour, je souhaitais..." maxLength={5000} />
+              </div>
+
+              {/* Champ piège : invisible pour les humains, rempli par les robots */}
+              <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                <label htmlFor="website">Site web (ne pas remplir)</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off"
+                  value={website} onChange={e => setWebsite(e.target.value)} />
               </div>
 
               <div className="pt-2">

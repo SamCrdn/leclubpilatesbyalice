@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   experimental: {
     staleTimes: {
       dynamic: 0,
@@ -7,6 +8,7 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2592000, // 30 jours (audit SEO 26/11/2026 : images servies avec max-age=0)
     remotePatterns: [
       {
         protocol: 'https',
@@ -20,6 +22,11 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        // Images et vidéos de /public : cache long (les fichiers changent de nom quand ils changent)
+        source: '/:dossier(images|videos)/:chemin*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }],
+      },
       {
         source: '/(.*)',
         headers: [
