@@ -22,7 +22,7 @@ Code (fait le 11/12/2026, à mettre en ligne) :
 - [x] **P2 Articles en concurrence** (vérifié le 13/12) : « cours de pilates (en ligne) » = accueil (position 3,3) ; « pilate reformer » = article Reformer (62 400 impressions, position 9) ; débutant partagé entre /cours-de-pilates/debutant (484 impr.) et 2 articles, full body entre la page cours (330) et l'article (220), abdos porté par l'article ventre plat (813). Pas de conflit grave ; les vagues SEO séparent les intentions.
 - [x] **P2 Liens dans le texte** : les 10 articles les plus visités (Search Console, 3 mois) ont des liens ajoutés, en brouillon (5 via les vagues, 5 via `liens-0x`). Les 41 autres : à faire si besoin.
 - [ ] **P2 Vraies images dans Sanity** (`mainImage`), au moins pour les articles d'exercices.
-- [ ] **P3 http → https://www en une seule redirection** (réglage Vercel, Domains).
+- [x] **P3 http → https://www** (vérifié le 13/12) : `http://leclubpilates.com` fait 2 sauts (Vercel force d'abord le HTTPS sur le même domaine, puis renvoie vers www). Non réglable dans Vercel, impact négligeable : Google utilise déjà https://www. Clos.
 - [ ] **P3 Contraste** du texte clair sur fond crème.
 - [x] **Mots-clés (étude Ahrefs du 26/11)** : tableau complet récupéré, vagues 1 à 3 rédigées en brouillons Sanity le 13/12 (36 textes). Détail et suivi : `SEO_MOTS_CLES_2026-11.md`.
 - [x] **Brouillons publiés** le 13/12 (38) + passe de liens (21). Code poussé le 13/12 (commit cb255c5).
