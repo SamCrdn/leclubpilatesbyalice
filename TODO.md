@@ -1,7 +1,38 @@
 # TODO — Le Club Pilates
-*Mis à jour : 15 novembre 2026*
+*Mis à jour : 13 décembre 2026*
 
-> SEO détaillé → voir `SEO_AUDIT_COMPLET.md` (section TODO SEO)
+> SEO détaillé → voir `SEO_AUDIT_COMPLET.md` (section TODO SEO) et `SEO_MOTS_CLES_2026-11.md` (étude de mots-clés)
+
+---
+
+## 🎯 Plan SEO après les audits (13/12/2026), par ordre de priorité
+
+Qui : **S** = Samuel, **A** = Alice, **C** = Claude.
+
+### Priorité 1 : cette semaine
+- [ ] **(S) Vérifier la boîte mail du Club** : un seul message « Test anti-spam (Claude) » doit être arrivé, et aucun de Bot1 à Bot6 (bot@spam.ru). *Pourquoi : prouve que l'anti-spam laisse passer les vraies clientes et bloque les robots.*
+- [ ] **(S) Envoyer le message à James (Uscreen)** pour passer `app.leclubpilates.com/programs/` en noindex et hors du sitemap de l'app (texte prêt dans la conversation du 13/12). *Pourquoi : 259 pages presque vides (16 clics en 3 mois) qui font baisser la qualité du site aux yeux de Google.*
+- [ ] **(C, sur accord) Search Console, Suppressions** : masquer le préfixe `https://app.leclubpilates.com/programs/` pendant 6 mois, en attendant Uscreen.
+- [ ] **(C) Mesurer la vitesse mobile** (PageSpeed) : accueil, /retraite, /cours-de-pilates. *Pourquoi : vérifier l'effet des vidéos et images allégées (audit : accueil 83, retraite 53, cours 70).*
+- [ ] **(C) Encadré auteur en bas de chaque article** : « Écrit par Alice Parquet, professeure formée Polestar, autrice de Mon cahier Pilates au mur », photo, lien vers /about. *Pourquoi : Google donne plus de poids aux contenus santé et forme signés par une vraie experte (E-E-A-T), d'autant plus que les textes sont rédigés avec l'IA. Rapide, touche tous les articles.*
+
+### Priorité 2 : ce mois-ci
+- [ ] **(C + A) Enrichir les 7 pages de cours** (débutant, dos, abdos, prénatal, mur, full body, Reformer) : plus de texte, FAQ complète, avis d'élèves, détail des programmes. *Pourquoi : c'est là que se font les essais gratuits, et les articles leur envoient maintenant beaucoup de liens.*
+- [ ] **(C) Terminer la vitesse** : bandeau cookies présent dès le chargement (aujourd'hui ajouté par JavaScript, il retarde l'affichage sur 12 pages), polices préchargées de 4 à 2.
+- [ ] **(A + C) Revoir le rythme de l'IA** : passer de 3 à 1 ou 2 articles par semaine, chacun relu par Alice avec une anecdote ou un conseil personnel. *Pourquoi : Google repère de plus en plus les contenus génériques ; 12 brouillons étaient restés sans relecture.*
+- [ ] **(C) Liens dans le texte des 41 autres articles** (les 10 plus visités sont faits). *Pourquoi : aide Google à comprendre le site et fait circuler les visiteurs vers les pages de cours.*
+
+### Priorité 3 : dans la durée (le plus gros levier restant)
+- [ ] **(S + A) Obtenir des liens d'autres sites (backlinks)** : presse bien-être et parentalité, podcasts (Alice déjà invitée sur « Parlons PMA »), kinés et sages-femmes partenaires, éditions Solar et libraires (lien vers /livre), annuaires bien-être. *Pourquoi : à contenu égal, Google classe d'abord les sites dont d'autres parlent ; les concurrents (Decathlon, Lucile Woodward) en ont beaucoup plus.*
+- [ ] **(A + C) Vidéos d'Alice dans les articles d'exercices** (au mur, ventre plat, débutant, séance). *Pourquoi : Google affiche des vidéos YouTube sur environ 99 des recherches visées et le site n'y apparaît jamais ; une vidéo retient aussi les lectrices plus longtemps.*
+- [ ] **(A + C) Vraies photos dans les articles d'exercices** (Alice dans chaque position). *Pourquoi : visibilité dans Google Images et Discover ; aujourd'hui une photo par thème.*
+- [ ] **(C) Vrai PDF « exercices à imprimer »** puis republier la page (en brouillon depuis le 13/12). *Pourquoi : environ 1 000 recherches par mois sur « pilates exercices pdf » ; à terme, aimant à newsletter.*
+
+### Priorité 4 : suivi et plus tard
+- [ ] **(C, mi-janvier puis chaque mois) Bilan Search Console** : positions et clics des pages retravaillées et nouvelles. Objectif : article Reformer de la 9e à la 5e place sur « pilate reformer » (62 000 impressions en 3 mois, 0,2 % de clics).
+- [ ] **(C) « Sujets voisins »** de l'étude (gainage 18 000, stretching 15 000, renforcement 13 000, exercices dos 12 000 recherches/mois) : quand le site aura plus d'autorité.
+- [ ] **(C) Contraste du texte clair sur fond crème** (accessibilité, faible effet SEO).
+- [ ] **(C) Cloudflare Turnstile** seulement si du spam passe encore.
 
 ---
 
