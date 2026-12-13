@@ -208,7 +208,7 @@ Principe : d'abord les pages qui existent déjà (gain rapide, difficulté 0 à 
 
 ---
 
-## État au 13/12/2026 : vagues 1, 2 et 3 rédigées en BROUILLONS Sanity (rien de publié)
+## État au 13/12/2026 : vagues 1, 2 et 3 PUBLIÉES (38 articles, 13/12/2026)
 
 Outils et textes : `..\leclubpilates-sauvegardes\vagues\` (sauvegarde de tous les articles avant modification : `sauvegarde-tous-articles-2026-12-13.json`). Les brouillons se relisent et se publient dans https://leclubpilates.sanity.studio.
 

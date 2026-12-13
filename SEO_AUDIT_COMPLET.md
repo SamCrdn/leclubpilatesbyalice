@@ -25,7 +25,9 @@ Code (fait le 11/12/2026, à mettre en ligne) :
 - [ ] **P3 http → https://www en une seule redirection** (réglage Vercel, Domains).
 - [ ] **P3 Contraste** du texte clair sur fond crème.
 - [x] **Mots-clés (étude Ahrefs du 26/11)** : tableau complet récupéré, vagues 1 à 3 rédigées en brouillons Sanity le 13/12 (36 textes). Détail et suivi : `SEO_MOTS_CLES_2026-11.md`.
-- [ ] **Relire et publier les brouillons** dans Sanity Studio, puis faire la passe de liens entre nouveaux articles.
+- [x] **Brouillons publiés** le 13/12 (38) + passe de liens (21). Code poussé le 13/12 (commit cb255c5).
+- [ ] Remesurer Lighthouse mobile (quota PageSpeed dépassé le 13/12) : accueil, /retraite, /cours-de-pilates.
+- [ ] Vérifier la réception du message test du formulaire de contact (envoyé le 13/12, « Test anti-spam (Claude) »).
 - [ ] Remesurer Lighthouse mobile (/retraite, /cours-de-pilates, accueil) après la mise en ligne.
 
 ### 🔴 Priorité absolue — Audit 17 juin 2026 (score technique : 74/100)
