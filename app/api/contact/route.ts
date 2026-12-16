@@ -21,6 +21,7 @@ const subjectLabels: Record<string, string> = {
   technique:  'Problème technique',
   programme:  'Aide pour choisir un programme',
   autre:      'Autre',
+  retraite:   'Réservation Retraite Ibiza 2027',
 }
 
 /** Jeton anti-spam demandé par le formulaire à son affichage. */
@@ -67,7 +68,7 @@ export async function POST(req: NextRequest) {
       sender:  { name: TO_NAME, email: TO_EMAIL },
       to:      [{ email: TO_EMAIL, name: TO_NAME }],
       replyTo: { email, name },
-      subject: `[Contact] ${subjectLabels[subject] ?? subject}`,
+      subject: `[${subject === 'retraite' ? 'Retraite' : 'Contact'}] ${subjectLabels[subject] ?? subject}`,
       textContent: `Nom : ${name}\nEmail : ${email}\nSujet : ${subjectLabels[subject] ?? subject}\n\n${message}`,
       htmlContent: `
         <p><strong>Nom :</strong> ${escapeHtml(name)}</p>
