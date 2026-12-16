@@ -92,7 +92,7 @@ Scroll-reveal animations use `[data-animate]` attributes on elements — the `Sc
 
 ### Forms
 
-- Contact form (`app/contact/ContactForm.tsx`) → `POST /api/contact` → **Brevo** SMTP. Anti-spam invisible (`lib/antispam.ts`) : jeton signé demandé au chargement (`GET /api/contact`, 3 s minimum avant envoi), champ piège `website`, sujet/email/longueur vérifiés, plus de 2 liens refusé. Les robots reçoivent `ok` sans envoi ; motif dans les logs Vercel (`[contact] message bloqué`)
+- Formulaires de contact (`app/contact/ContactForm.tsx`) et de la retraite (`app/retraite/ReservationForm.tsx`) → `POST /api/contact` → **Brevo** SMTP. Captcha **ALTCHA** sans compte ni service tiers (`components/ui/Captcha.tsx`, `lib/captcha.ts`) : case « Je ne suis pas un robot » cochée toute seule dès qu’on clique dans le formulaire (petit calcul ~1 s), défi via `GET /api/contact`. Tout refus (captcha, sujet inconnu, email…) renvoie une erreur affichée à la personne : jamais de blocage silencieux. Motif dans les logs Vercel (`[contact] message refusé`). Nouveau sujet = l’jouter à `subjectLabels` dans la route
 - Newsletter form (`components/ui/NewsletterForm.tsx`) → `POST /api/newsletter` → **Brevo** contacts list
 
 ### Blog (Sanity CMS)

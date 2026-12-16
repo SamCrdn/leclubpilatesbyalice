@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { creerJeton, verifierJeton, ressembleASpam } from '@/lib/antispam'
+import { nouveauDefi, verifierCaptcha } from '@/lib/captcha'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,9 +24,15 @@ const subjectLabels: Record<string, string> = {
   retraite:   'Réservation Retraite Ibiza 2027',
 }
 
-/** Jeton anti-spam demandé par le formulaire à son affichage. */
-export async function GET() {
-  return NextResponse.json({ token: creerJeton() }, { headers: { 'Cache-Control': 'no-store' } })
+/** Défi du captcha ALTCHA, demandé par le widget du formulaire. */
+export async function GET(req: NextRequest) {
+  return nouveauDefi(req)
+}
+
+/** Tout refus est renvoyé en erreur : le formulaire l'affiche, rien n'est perdu en silence. */
+function refuser(raison: string, status = 400) {
+  console.log(`[contact] message refusé : ${raison}`)
+  return NextResponse.json({ error: raison }, { status })
 }
 
 export async function POST(req: NextRequest) {
@@ -35,29 +41,21 @@ export async function POST(req: NextRequest) {
   }
 
   const data = await req.json().catch(() => null)
-  if (!data || typeof data !== 'object') {
-    return NextResponse.json({ error: 'Requête invalide' }, { status: 400 })
-  }
-  const { name, email, subject, message, website, token } = data as Record<string, unknown>
+  if (!data || typeof data !== 'object') return refuser('requête invalide')
+  const { name, email, subject, message, altcha } = data as Record<string, unknown>
 
   if (typeof name !== 'string' || typeof email !== 'string' || typeof subject !== 'string' || typeof message !== 'string'
     || !name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
-    return NextResponse.json({ error: 'Champs manquants' }, { status: 400 })
+    return refuser('champs manquants')
   }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return refuser('email invalide')
+  if (!(subject in subjectLabels)) return refuser(`sujet inconnu : ${subject}`)
+  if (name.length > 100 || message.length > 5000) return refuser('trop long')
 
-  // Anti-spam : on répond « ok » au robot (pour qu'il ne s'adapte pas) sans envoyer de mail
-  const refus =
-    (typeof website === 'string' && website.trim() ? 'champ piège rempli' : null) ??
-    verifierJeton(token) ??
-    (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ? 'email invalide' : null) ??
-    (!(subject in subjectLabels) ? 'sujet inconnu' : null) ??
-    (name.length > 100 || message.length > 5000 ? 'trop long' : null) ??
-    ressembleASpam(`${name} ${message}`)
-  if (refus) {
-    console.log(`[contact] message bloqué : ${refus}`)
-    return NextResponse.json({ ok: true })
-  }
+  const erreurCaptcha = await verifierCaptcha(altcha)
+  if (erreurCaptcha) return refuser(erreurCaptcha, 403)
 
+  const label = subjectLabels[subject]
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {
@@ -68,12 +66,12 @@ export async function POST(req: NextRequest) {
       sender:  { name: TO_NAME, email: TO_EMAIL },
       to:      [{ email: TO_EMAIL, name: TO_NAME }],
       replyTo: { email, name },
-      subject: `[${subject === 'retraite' ? 'Retraite' : 'Contact'}] ${subjectLabels[subject] ?? subject}`,
-      textContent: `Nom : ${name}\nEmail : ${email}\nSujet : ${subjectLabels[subject] ?? subject}\n\n${message}`,
+      subject: `[${subject === 'retraite' ? 'Retraite' : 'Contact'}] ${label}`,
+      textContent: `Nom : ${name}\nEmail : ${email}\nSujet : ${label}\n\n${message}`,
       htmlContent: `
         <p><strong>Nom :</strong> ${escapeHtml(name)}</p>
         <p><strong>Email :</strong> ${escapeHtml(email)}</p>
-        <p><strong>Sujet :</strong> ${escapeHtml(subjectLabels[subject] ?? subject)}</p>
+        <p><strong>Sujet :</strong> ${escapeHtml(label)}</p>
         <hr />
         <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
       `,
@@ -81,6 +79,7 @@ export async function POST(req: NextRequest) {
   })
 
   if (!res.ok) {
+    console.log(`[contact] erreur Brevo ${res.status}`)
     return NextResponse.json({ error: 'Erreur envoi' }, { status: 500 })
   }
 
